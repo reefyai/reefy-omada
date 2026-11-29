@@ -1,11 +1,11 @@
 {
   "slug": "omada",
-  "version": "6.3.0.45-reefy.2026-10-13-00",
+  "version": "6.3.0.45-reefy.2026-11-29-00",
   "name": "Omada Controller",
   "icon": "icon.jpg",
   "description": "TP-Link Omada SDN network controller",
-  "image": "mbentley/omada-controller:6.3.0.45",
-  "upstream_image": "docker.io/mbentley/omada-controller:6.3.0.45",
+  "image": "mbentley/omada-controller:6.3.0.45-openj9@sha256:8c6b54440ff0802c26e4a74a4bfd15e358c5faf006a41b56858d3bdeb08513c0",
+  "upstream_image": "docker.io/mbentley/omada-controller:6.3.0.45-openj9",
   "default_port": 8043,
   "upstream_https": true,
   "network_mode": "host",
@@ -24,7 +24,10 @@
     }
   },
   "env": {
-    "TZ": "Etc/UTC"
+    "TZ": "Etc/UTC",
+    "JAVA_MAX_HEAP_SIZE": "512m",
+    "JAVA_MIN_HEAP_SIZE": "128m",
+    "MONGOD_EXTRA_ARGS": "--wiredTigerCacheSizeGB 0.25"
   },
   "tags": [
     "pro"
